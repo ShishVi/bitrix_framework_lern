@@ -1,0 +1,55 @@
+<?php
+if(!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true){
+    die();
+}
+use Bitrix\Main\Page\Asset;
+
+/**
+ * @global CMain $APPLICATION
+ */
+
+Asset::getInstance()->addCss(SITE_TEMPLATE_PATH .'/css/events.css');
+Asset::getInstance()->addJs(SITE_TEMPLATE_PATH.'/js/events.js');
+Asset::getInstance()->addString('<meta name="viewport" content="width=device-width, initial-scale=1">');
+
+?>
+<!DOCTYPE html>
+<html lang="<?=LANGUAGE_ID?>">
+<head>
+    <?=$APPLICATION->ShowHead();?>
+    <title><?$APPLICATION->ShowTitle();?></title>
+</head>
+<body>
+    <?=$APPLICATION->ShowPanel();?>
+    <header class="events-header">
+        <a href="<?=SITE_DIR?>events/" class="events-header__logo">Мероприятия</a>
+        <?php $APPLICATION->IncludeComponent(
+            'bitrix:menu',
+            'events_top',
+            [
+                'ROOT_MENU_TYPE' => 'top',
+                'MAX_LEVEL' => '1',
+                'USE_EXT' => 'N',
+                'MENU_CACHE_TYPE' => 'A',
+                'MENU_CACHE_TIME' => '3600',
+                'MENU_CACHE_USE_GROUPS' => 'Y',
+                'MENU_CACHE_GET_VARS' => [],
+            ]
+        ); ?>
+    </header>
+    <main class="events-main">
+        <h1><?=$APPLICATION->ShowTitle(false);?></h1>
+        <?php $APPLICATION->IncludeComponent(
+            'bitrix:menu',
+            'events_left',
+            [
+                'ROOT_MENU_TYPE' => 'left',
+                'MAX_LEVEL' => '1',
+                'USE_EXT' => 'N',
+                'MENU_CACHE_TYPE' => 'N',
+                'MENU_CACHE_TIME' => '3600',
+                'MENU_CACHE_USE_GROUPS' => 'Y',
+                'MENU_CACHE_GET_VARS' => [],
+            ]
+        ); ?>
+    

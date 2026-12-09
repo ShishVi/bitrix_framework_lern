@@ -1,0 +1,39 @@
+# Системные папки и ядро Битрикс
+/bitrix/*
+!/bitrix/php_interface/
+
+# Файлы с паролями и секретными ключами
+/bitrix/.settings.php
+/bitrix/.settings_extra.php
+/bitrix/php_interface/dbconn.php
+/local/php_interface/dbconn.php
+
+# Пользовательские файлы, кэш, логи и бэкапы
+/upload/*
+!/upload/.htaccess
+/bitrix/backup/
+/bitrix/cache/
+/bitrix/managed_cache/
+/bitrix/stack_cache/
+/bitrix/html_pages/
+/bitrix/tmp/
+/local/cache/
+/local/managed_cache/
+/local/stack_cache/
+*.log
+
+# Окружение, IDE и ОС
+.env
+.env.*
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Зависимости
+/vendor/
+/local/vendor/
+/node_modules/
+/local/node_modules/
