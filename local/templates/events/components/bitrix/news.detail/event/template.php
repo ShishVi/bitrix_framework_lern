@@ -22,6 +22,10 @@ $templateData = [
 			<dd><?=$props[$code]['DISPLAY_VALUE']?></dd>
 		<?endif;?>
 		<?endforeach;?>
+		<?if(isset($arResult['HOST'])):?>
+			<dt>Ведущий</dt>
+			<dd><a href="<?=$arResult['HOST']['URL']?>"><?=$arResult['HOST']['NAME']?></a></dd>
+		<?endif;?>
 	</dl>
 	<div class="event-card__text"><?=$arResult['DETAIL_TEXT']?></div>
 	<p>
