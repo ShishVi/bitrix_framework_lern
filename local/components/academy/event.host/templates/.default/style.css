@@ -22,6 +22,7 @@
     height: 56px;
     border-radius: 50%;
     object-fit: cover;
+    object-position: top;
 }
 
 .academy-event-host__label,
