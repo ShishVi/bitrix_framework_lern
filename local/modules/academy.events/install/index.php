@@ -3,6 +3,10 @@ use Bitrix\Main\Config\Option;
 use Bitrix\Main\IO\Directory;
 use Bitrix\Main\Localization\Loc;
 use Bitrix\Main\ModuleManager;
+use Bitrix\Main\Application;
+use Bitrix\Main\Loader;
+
+use Academy\Events\RegistrationTable;
 
 Loc::loadMessages(__FILE__);
 
@@ -45,11 +49,28 @@ class academy_events extends CModule
 
     public function InstallDB()
     {
+        Loader::IncludeModule($this->MODULE_ID);
+        
+        $entity = RegistrationTable::getEntity();
+        if(!Application::getConnection()->isTableExists($entity->getDBTableName()))
+        {
+                $entity->createDbTable();
+        }
         return true;
     }
 
     public function UnInstallDB()
     {
+        Loader::IncludeModule($this->MODULE_ID);
+
+        $tableName = RegistrationTable::getEntity()->getDBTableName();
+        $connection = Application::getConnection();
+
+        if($connection->isTableExists($tableName))
+        {
+            $connection->dropTable($tableName);
+        }
+
         Option::delete($this->MODULE_ID);
         return true;
     }
