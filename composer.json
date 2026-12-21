@@ -1,0 +1,19 @@
+{
+    "name": "academy/events",
+    "type": "project",
+    "require": {
+        "wikimedia/composer-merge-plugin": "^2.0"
+    },
+    "config": {
+       "allow-plugins": {
+           "wikimedia/composer-merge-plugin": true
+       }
+   },
+    "extra": {
+        "merge-plugin": {
+            "require": [
+                "/opt/www/bitrix/composer-bx.json"
+            ]
+        }
+    }
+}
