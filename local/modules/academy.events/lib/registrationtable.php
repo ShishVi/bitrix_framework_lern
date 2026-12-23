@@ -46,7 +46,8 @@ class RegistrationTable extends DataManager
 
             (new IntegerField('USER_ID'))
             ->configureRequired()
-            ->configureTitle(Loc::getMessage('ACADEMY_EVENTS_REGISTRATION_USER_ID')),
+            ->configureTitle(Loc::getMessage('ACADEMY_EVENTS_REGISTRATION_USER_ID'))
+            ->addValidator(new RangeValidator(1)),
 
             (new Reference('USER', UserTable::class, Join::on('this.USER_ID', 'ref.ID'))),
 

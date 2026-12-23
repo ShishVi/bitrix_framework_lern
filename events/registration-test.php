@@ -4,53 +4,53 @@ use Academy\Events\ParticipantTable;
 use Academy\Events\RegistrationTable;
 use Bitrix\Main\Engine\CurrentUser;
 use Bitrix\Main\Loader;
+use Bitrix\Main\Application;
 use Bitrix\Main\Text\HtmlFilter;
+use Academy\Events\RegistrationService;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/header.php';
 $APPLICATION->SetTitle('Проверка заявок');
 
 Loader::requireModule('academy.events');
 
+RegistrationTable::update(8, ['STATUS' => RegistrationTable::STATUS_CANCELLED]);
 
-/* $masterclasses = [];
-foreach (['Работа с ORM', 'Шаблоны компонентов'] as $title)
-{
-    $masterclassId = MasterclassTable::add(['TITLE' => $title])->getId();
-    $masterclasses[] = MasterclassTable::getByPrimary($masterclassId)->fetchObject();
+$service = new RegistrationService();
+
+$result = $service->register(
+    2,
+    (int)CurrentUser::get()->getId(),
+    'pavel@example.com',
+    ['Павел Смирнов', 'Мария Петрова', 'влад Конюхов', 'Дамир Пупкин']
+);
+
+?>
+
+<?php if( $result->isSuccess()):?>
+    <p>Заявка принята, номер <?=(int)$result->getId()?></p>
+<?php else:?>
+    <ul>
+        <?php foreach($result->getErrorMessages() as $message):?>
+            <li><?=HtmlFilter::encode($message);?></li>
+        <?php endforeach; ?>
+    </ul>
+<?php endif;?>
+<!-- <?php
+$connection = Application::getConnection();
+$tracker = $connection->startTracker(true);
+
+RegistrationTable::getList([
+    'select' => ['ID', 'USER_LOGIN' => 'USER.LOGIN'],
+    'filter' => ['=EVENT_ID' => 1],
+])->fetchAll();
+
+foreach($tracker->getQueries() as $query){
+    echo HtmlFilter::encode($query->getSql()).' - '.round($query->getTime(), 4). ' c<br>';
 }
 
-for ($i = 1; $i <= 7; $i++)
-{
-    $result = RegistrationTable::add([
-        'EVENT_ID' => 1,
-        'USER_ID' => CurrentUser::get()->getId(),
-        'NAME' => 'Анна Смирнова',
-        'EMAIL' => 'anna@example.com',
-        'SEATS' => 2,
-    ]);
-    if (!$result->isSuccess())
-    {
-        echo HtmlFilter::encode(implode(', ', $result->getErrorMessages()));
-        break;
-    }
+?> -->
 
-    ParticipantTable::add(['REGISTRATION_ID' => $result->getId(), 'NAME' => 'Анна Смирнова']);
-    ParticipantTable::add(['REGISTRATION_ID' => $result->getId(), 'NAME' => 'Игорь Белов']);
-
-    $registration = RegistrationTable::getByPrimary($result->getId())->fetchObject();
-    $registration->addToMasterclasses($masterclasses[$i % 2]);
-    $registration->save();
-
-    echo 'Заявка № ' . (int)$result->getId() . '<br>';
-} */
-
-foreach([1,2] as $id){
-    $registration = RegistrationTable::getByPrimary($id)->fetchObject();
-    if($registration){
-        $registration->setStatus(RegistrationTable::STATUS_CONFIRMED);
-        $registration->save();
-    };
-};
+<?php
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/footer.php';
 ?>
