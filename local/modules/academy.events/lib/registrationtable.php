@@ -18,6 +18,7 @@ use Bitrix\Main\ORM\Query\Join;
 use Bitrix\Main\UserTable;
 use Bitrix\Main\ORM\Fields\Relations\OneToMany;
 use Bitrix\Main\ORM\Fields\Relations\ManyToMany;
+use Bitrix\Iblock\Elements\ElementEventsTable;
 
 Loc::loadMessages(__FILE__);
 
@@ -43,6 +44,8 @@ class RegistrationTable extends DataManager
             ->configureRequired()
             ->configureTitle(Loc::getMessage('ACADEMY_EVENTS_REGISTRATION_EVENT_ID'))
             ->addValidator(new RangeValidator(1)),
+
+            (new Reference('EVENT', ElementEventsTable::class, Join::on('this.EVENT_ID', 'ref.ID'))),
 
             (new IntegerField('USER_ID'))
             ->configureRequired()

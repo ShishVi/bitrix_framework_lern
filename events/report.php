@@ -10,6 +10,7 @@ use Bitrix\Main\Application;
 use Bitrix\Main\DB\SqlExpression;
 use Bitrix\Main\Context;
 use Bitrix\Main\Engine\CurrentUser;
+use Bitrix\Iblock\Elements\ElementEventsTable;
 
 $APPLICATION->SetTitle('Отчет по заявкам');
 $APPLICATION->AddChainItem('Отчет по заявкам');
@@ -35,13 +36,29 @@ if(!in_array($status, $allowed, true)){
 $connection = Application::getConnection();
 $tracker = $connection->startTracker(true);
 
-$sql = new SqlExpression('SELECT EVENT_ID, COUNT(*) as CNT, SUM(SEATS) AS TOTAL_SEATS FROM ?#'
-.' WHERE STATUS = ?s GROUP BY EVENT_ID ORDER BY EVENT_ID',
+$sql = new SqlExpression('SELECT r.EVENT_ID, e.NAME, COUNT(*) as CNT, SUM(r.SEATS) AS TOTAL_SEATS FROM ?# r'
+.' LEFT JOIN b_iblock_element e ON e.ID = r.EVENT_ID WHERE r.STATUS = ?s GROUP BY r.EVENT_ID, e.NAME ORDER BY r.EVENT_ID',
 RegistrationTable::getTableName(),
 $status
 );
 
 $result = $connection->query($sql)->fetchAll();
+
+Loader::includeModule('iblock');
+
+$event = ElementEventsTable::query()
+    ->setSelect(['ID', 'NAME', 'ATT_SEATS_LIMIT', 'ATT_FORMAT.ITEM'])
+    ->where('ID', 3)
+    ->where('ACTIVE', true)
+    ->fetchObject();
+
+if($event){
+    $limit = (int)$event->get('ATT_SEATS_LIMIT')?->getValue();
+    $format = (string)$event->get('ATT_FORMAT')?->getItem()->getValue();
+    $name = (string)$event->get('NAME');
+
+    echo $name .' - '.$format.' - '.$limit;
+}
 ?>
 
 <div class="events-table-wrap">    
@@ -50,6 +67,7 @@ $result = $connection->query($sql)->fetchAll();
     <table>
         <thead>
             <tr>
+                <td>ID</td>
                 <td>Мероприятие</td>
                 <td>Заявки, кол</td>
                 <td>Всего мест</td>
@@ -59,6 +77,7 @@ $result = $connection->query($sql)->fetchAll();
             <?php foreach($result as $row):?>            
             <tr>
                 <td><?=$row['EVENT_ID']?></td>
+                <td><?=$row['NAME']?></td>
                 <td><?=$row['CNT']?></td>
                 <td><?=$row['TOTAL_SEATS']?></td>
             </tr>

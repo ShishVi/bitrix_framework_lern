@@ -32,7 +32,7 @@ class AcademyRegistrationListComponent extends CBitrixComponent
                 ->initFromUri();
 
             $registrations = RegistrationTable::getList([
-                'select' => ['ID', 'EVENT_ID', 'STATUS', 'CREATED_AT'],
+                'select' => ['ID', 'EVENT_ID', 'EVENT.NAME', 'STATUS', 'CREATED_AT'],
                 'filter' => $filter,
                 'order' => ['CREATED_AT' => 'DESC', 'ID' => 'DESC'],
                 'offset' => $navigation->getOffset(),

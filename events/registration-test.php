@@ -7,6 +7,7 @@ use Bitrix\Main\Loader;
 use Bitrix\Main\Application;
 use Bitrix\Main\Text\HtmlFilter;
 use Academy\Events\RegistrationService;
+use Bitrix\Iblock\Elements\ElementEventsTable;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/header.php';
 $APPLICATION->SetTitle('Проверка заявок');
@@ -21,8 +22,16 @@ $result = $service->register(
     2,
     (int)CurrentUser::get()->getId(),
     'pavel@example.com',
-    ['Павел Смирнов', 'Мария Петрова', 'влад Конюхов', 'Дамир Пупкин']
+    ['Павел Смирнов', 'Мария Петрова']
 );
+
+$events = ElementEventsTable::query()
+    ->setSelect(['NAME', 'ATT_SEATS_LIMIT', 'ATT_EVENT_DATE'])
+    ->where('ACTIVE', true)
+    ->where('ATT_SEATS_LIMIT.VALUE', '>', 0)
+    ->setOrder(['ATT_EVENT_DATE.VALUE' => 'ASC'])
+    ->FetchCollection();
+
 
 ?>
 
@@ -49,6 +58,14 @@ foreach($tracker->getQueries() as $query){
 }
 
 ?> -->
+
+<?php
+if($events){
+    foreach($events as $event){
+       echo HtmlFilter::encode($event->getName()).' - '.HtmlFilter::encode($event->get('ATT_SEATS_LIMIT')?->getValue()). ' мест<br>'; 
+    }
+}
+?>
 
 <?php
 

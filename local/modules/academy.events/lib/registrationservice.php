@@ -5,6 +5,7 @@ use Bitrix\Main\Application;
 use Bitrix\Main\Result;
 use Bitrix\Main\DB\SqlExpression;
 use Bitrix\Main\Error;
+use Bitrix\Iblock\Elements\ElementEventsTable;
 
 class RegistrationService
 {
@@ -18,6 +19,15 @@ class RegistrationService
         }
 
         try{
+            $event = ElementEventsTable::query()
+                ->setSelect(['ID', 'ATT_SEATS_LIMIT'])
+                ->where('ID', $eventId)
+                ->where('ACTIVE', true)
+                ->fetchObject();
+            
+            if(!$event){
+                return (new Result())->addError(new Error('Мероприятие не найдено!'));
+            }
             $taken = (int)$connection->queryScalar(new SqlExpression(
                 'SELECT SUM(SEATS) FROM ?# WHERE EVENT_ID = ?i AND STATUS <> ?s',
                 RegistrationTable::getTableName(),
@@ -25,7 +35,7 @@ class RegistrationService
                 RegistrationTable::STATUS_CANCELLED
             ));
             
-            $free = Settings::getSeatsLimit() - $taken;
+            $free = (int)$event->get('ATT_SEATS_LIMIT')?->getValue() - $taken;
 
             if($free < count($participantNames)){
                 return (new Result())->addError(new Error('Свободныx мест: '. max($free, 0)));
