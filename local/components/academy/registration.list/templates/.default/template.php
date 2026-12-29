@@ -33,12 +33,14 @@ use Bitrix\Main\Text\HtmlFilter;
                 </p>
             </div>
             <?php endforeach;?>
-        <?php endif;?>
+        <?php endif;?>         
         <?php foreach($arResult['REGISTRATIONS'] as $registration):?>
             
             <div class="academy-registration">
                 <p>
                     Заявка № <?= (int)$registration->getId() ?> <?=HtmlFilter::encode($registration->getEvent()?->getName())?>
+                    <span> Площадка: <?= empty($arResult['EVENT_VENUES'][$registration->getEventId()]['UF_NAME']) ? 'Не указано!' : HtmlFilter::encode($arResult['EVENT_VENUES'][$registration->getEventId()]['UF_NAME'])?></span>
+                    <span>Вместимость площадки: <?= empty($arResult['EVENT_VENUES'][$registration->getEventId()]['UF_NAME']) ? '-' : HtmlFilter::encode($arResult['EVENT_VENUES'][$registration->getEventId()]['UF_CAPACITY'] . ' мест')?></span>
                     <span class="events-status events-status--<?= HtmlFilter::encode(strtolower($registration->getStatus())) ?>"><?= HtmlFilter::encode($registration->getStatus()) ?></span>
                 </p>
                 <ul>

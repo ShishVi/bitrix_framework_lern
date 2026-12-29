@@ -124,4 +124,9 @@ class RegistrationTable extends DataManager
 
         return $result;
     }
+
+    public static function getUfId() : string
+    {
+        return 'ACADEMY_EVENTS_REGISTRATION';
+    }
 }
