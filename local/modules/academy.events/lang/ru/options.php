@@ -1,0 +1,5 @@
+<?php
+$MESS['ACADEMY_EVENTS_OPTIONS_EMAIL'] = 'Контактный email организатора';
+$MESS['ACADEMY_EVENTS_OPTIONS_SAVE'] = 'Сохранить';
+$MESS['ACADEMY_EVENTS_OPTIONS_EMAIL_ERROR'] = 'Укажите email формата name@example.com';
+$MESS['ACADEMY_EVENTS_OPTIONS_SHOW_EMAIL'] = 'Показывать email организатора';
